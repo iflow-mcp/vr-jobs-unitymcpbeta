@@ -39,7 +39,7 @@ async def server_lifespan(server: FastMCP) -> AsyncIterator[Dict[str, Any]]:
 # Initialize MCP server
 mcp = FastMCP(
     "UnityMCP",
-    description="Unity Editor integration via Model Context Protocol",
+    instructions="Unity Editor integration via Model Context Protocol",
     lifespan=server_lifespan
 )
 
@@ -109,5 +109,9 @@ def asset_creation_strategy() -> str:
     )
 
 # Run the server
-if __name__ == "__main__":
+def main():
+    """Entry point for the server."""
     mcp.run(transport='stdio')
+
+if __name__ == "__main__":
+    main()
